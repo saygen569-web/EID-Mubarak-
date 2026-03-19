@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>রাজকীয় ঈদের দাওয়াতপত্র</title>
+    
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@300;600&family=Playfair+Display:ital,wght@1,600&family=Great+Vibes&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --gold: #d4af37;
+            --royal-bg: #050a10;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--royal-bg);
+            font-family: 'Hind Siliguri', sans-serif;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            background-image: radial-gradient(circle at center, #0a1a2f 0%, #050a10 100%);
+            color: white;
+        }
+
+        .container { width: 100%; max-width: 450px; padding: 20px; text-align: center; z-index: 10; }
+
+        /* মিউজিক কন্ট্রোল বাটন */
+        #music-control {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid var(--gold);
+            color: var(--gold);
+            padding: 10px;
+            border-radius: 50%;
+            cursor: pointer;
+            z-index: 2000;
+            display: none; /* শুরুতে লুকানো */
+        }
+
+        /* ভিউ ম্যানেজমেন্ট */
+        #welcome-view, #input-view, #loading-view, #card-view { display: none; }
+        #welcome-view { display: block; }
+
+        .gold-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.5rem;
+            color: var(--gold);
+            margin-bottom: 20px;
+            text-shadow: 0 0 15px rgba(212, 175, 55, 0.5);
+        }
+
+        .btn-gold {
+            background: linear-gradient(45deg, #bf953f, #fcf6ba, #b38728);
+            border: none;
+            padding: 15px 40px;
+            font-weight: bold;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.3s;
+        }
+
+        .btn-gold:hover { transform: scale(1.05); box-shadow: 0 0 20px var(--gold); }
+
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(15px);
+            padding: 40px 30px;
+            border-radius: 30px;
+            border: 1px solid rgba(255, 215, 0, 0.2);
+        }
+
+        input {
+            width: 100%;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 10px;
+            border: 1.5px solid var(--gold);
+            background: rgba(0,0,0,0.3);
+            color: white;
+            font-size: 1.1rem;
+            text-align: center;
+            outline: none;
+        }
+
+        .loader {
+            border: 4px solid rgba(255,255,255,0.1);
+            border-left-color: var(--gold);
+            width: 50px; height: 50px;
+            border-radius: 50%;
+            animation: spin 1s infinite linear;
+            margin: 0 auto 20px;
+        }
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .royal-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(20px);
+            border: 2px solid var(--gold);
+            border-radius: 30px;
+            padding: 40px 20px;
+            box-shadow: 0 0 50px rgba(0,0,0,0.8);
+            animation: cardShow 1.5s ease-out;
+        }
+
+        @keyframes cardShow {
+            from { opacity: 0; transform: scale(0.8) translateY(50px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .eid-msg-title { font-family: 'Great Vibes', cursive; font-size: 3.5rem; color: var(--gold); }
+        .guest-name { font-size: 1.5rem; color: #fff; border-bottom: 1px solid var(--gold); display: inline-block; margin: 15px 0; }
+        .main-text { font-size: 1.1rem; line-height: 1.8; color: #ddd; margin-bottom: 30px; }
+
+        .accept-btn {
+            background: var(--gold);
+            color: #000;
+            text-decoration: none;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        .confetti {
+            position: fixed;
+            width: 8px; height: 8px;
+            background-color: var(--gold);
+            z-index: 1000;
+            animation: fall 3s linear forwards;
+        }
+        @keyframes fall { to { transform: translateY(100vh) rotate(360deg); opacity: 0; } }
+    </style>
+</head>
+<body>
+
+    <!-- মিউজিক ফাইল (আপনার মিউজিক লিঙ্ক এখানে দিন) -->
+    <audio id="bgMusic" loop>
+        <source src="https://yyyyt.netlify.app/" type="audio/mpeg">
+    </audio>
+
+    <button id="music-control" onclick="toggleMusic()">🔊</button>
+
+    <div class="container">
+        
+        <!-- ১. প্রবেশ -->
+        <div id="welcome-view">
+            <h1 class="gold-title">Rofiqul Islam Invitation</h1>
+            <p style="margin-bottom: 30px; opacity: 0.7;">একটি বিশেষ উপহার আপনার জন্য অপেক্ষা করছে</p>
+            <button class="btn-gold" onclick="startExperience()">আমন্ত্রণটি গ্রহণ করুন ✨</button>
+        </div>
+
+        <!-- ২. নাম প্রদান -->
+        <div id="input-view">
+            <div class="glass-card">
+                <h2 style="color: var(--gold);">আপনার শুভ নাম?</h2>
+                <input type="text" id="nameInput" placeholder="এখানে আপনার নাম লিখুন">
+                <button class="btn-gold" onclick="processCard()">কার্ডটি তৈরি করুন 🎁</button>
+            </div>
+        </div>
+
+        <!-- ৩. লোডিং -->
+        <div id="loading-view">
+            <div class="loader"></div>
+            <p>আপনার জন্য কার্ডটি সাজানো হচ্ছে...</p>
+        </div>
+
+        <!-- ৪. ফাইনাল কার্ড -->
+        <div id="card-view">
+            <div class="royal-card">
+                <h1 class="eid-msg-title">Eid Mubarak</h1>
+                <p class="guest-name">প্রিয় <span id="finalName"></span></p>
+                <p class="main-text" id="typewriter"></p>
+                <a href="javascript:void(0)" class="accept-btn" onclick="sendWhatsApp()">হ্যাঁ, আমি অবশ্যই আসবো ❤️</a>
+                <p style="margin-top: 30px; font-size: 11px; opacity: 0.5;">— ইতি, আপনার প্রিয়জন</p>
+            </div>
+        </div>
+
+    </div>
+
+    <script>
+        const MY_WHATSAPP_NUMBER = "8801304242538q"; // আপনার নম্বর দিন
+        const audio = document.getElementById('bgMusic');
+        const musicBtn = document.getElementById('music-control');
+
+        // ১. অভিজ্ঞতা শুরু এবং মিউজিক প্লে
+        function startExperience() {
+            // মিউজিক প্লে করা
+            audio.play().catch(e => console.log("Audio play failed, user interaction needed."));
+            musicBtn.style.display = 'block';
+
+            document.getElementById('welcome-view').style.display = 'none';
+            document.getElementById('input-view').style.display = 'block';
+        }
+
+        // মিউজিক অন/অফ টগল
+        function toggleMusic() {
+            if (audio.paused) {
+                audio.play();
+                musicBtn.innerText = "🔊";
+            } else {
+                audio.pause();
+                musicBtn.innerText = "🔇";
+            }
+        }
+
+        function processCard() {
+            const name = document.getElementById('nameInput').value.trim();
+            if (name === "") { alert("দয়া করে নামটি লিখুন!"); return; }
+
+            document.getElementById('finalName').innerText = name;
+            document.getElementById('input-view').style.display = 'none';
+            document.getElementById('loading-view').style.display = 'block';
+
+            setTimeout(() => {
+                document.getElementById('loading-view').style.display = 'none';
+                document.getElementById('card-view').style.display = 'block';
+                startTypewriter(name);
+            }, 2000);
+        }
+
+        function startTypewriter(name) {
+            const text = `আসসালামু আলাইকুম। পবিত্র ঈদের এই খুশির দিনে আপনার উপস্থিতি আমার আনন্দকে আরও শতগুণ বাড়িয়ে দিবে। তাই এই ঈদে আমাদের বাসায় আপনার দাওয়াত রইলো। আপনার অপেক্ষায় থাকবো ${name}!`;
+            let i = 0;
+            const target = document.getElementById('typewriter');
+            target.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    target.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, 50);
+                }
+            }
+            type();
+        }
+
+        function sendWhatsApp() {
+            const guestName = document.getElementById('nameInput').value;
+            const message = `আসসালামু আলাইকুম! আমি ${guestName}। আমি তোমার ঈদের দাওয়াত গ্রহণ করলাম। ইনশাআল্লাহ্ দেখা হবে! ❤️`;
+            
+            // কনফেটি এনিমেশন
+            for(let i=0; i<100; i++) {
+                const conf = document.createElement('div');
+                conf.className = 'confetti';
+                conf.style.left = Math.random() * 100 + 'vw';
+                conf.style.backgroundColor = ['#d4af37', '#ffffff', '#ff4d6d'][Math.floor(Math.random()*3)];
+                conf.style.top = '-10px';
+                conf.style.animationDelay = Math.random() * 2 + 's';
+                document.body.appendChild(conf);
+            }
+
+            setTimeout(() => {
+                window.open(`https://wa.me/${MY_WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`, '_blank');
+            }, 1500);
+        }
+    </script>
+</body>
+</html>
